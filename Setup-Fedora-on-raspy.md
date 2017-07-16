@@ -16,9 +16,11 @@ To solve a kown bug with vc4 (from https://bugzilla.redhat.com/show_bug.cgi?id=1
 /etc/modprobe.d/blacklist-vc4.conf), I also had to add this to the "append"
 line in /boot/extlinux/extlinux.conf:
     rd.driver.blacklist=vc4
-"
-Once it boots up (can take a little while on first time) we update the system:
-sudo dnf -y update
+"  
 
-Also we add the wifi support:
+Once it boots up (can take a little while on first time) we update the system:
+
+sudo dnf -y update
+  
+Also we add the wifi support:  
 sudo dnf install --nogpgcheck http://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm http://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
